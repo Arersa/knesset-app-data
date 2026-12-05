@@ -1,0 +1,32 @@
+name: caption-test
+# Manual test: can a GitHub runner download YouTube auto-captions (YouTube sometimes blocks datacenter IPs)?
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: YouTube video id (default: plenum 30.11.2026)
+        default: nsVU2z8N5nQ
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U yt-dlp
+      - name: List available captions
+        run: yt-dlp --skip-download --list-subs "https://www.youtube.com/watch?v=${{ inputs.video }}" || true
+      - name: Download Hebrew auto-captions
+        run: yt-dlp --skip-download --write-auto-subs --sub-langs "iw,he,iw-orig,he-orig" --sub-format json3 -o "subs/%(id)s.%(ext)s" "https://www.youtube.com/watch?v=${{ inputs.video }}"
+      - name: Summary
+        run: python scripts/caption_summary.py subs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captions
+          path: subs/
+          if-no-files-found: ignore
