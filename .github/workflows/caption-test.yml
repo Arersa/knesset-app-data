@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: YouTube video id (default: plenum 30.11.2026)
+        description: "YouTube video id (default: plenum 30.11.2026)"
         default: nsVU2z8N5nQ
 permissions:
   contents: read
