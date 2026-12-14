@@ -1,0 +1,908 @@
+{
+ "note": "Dated changes in the 25th Knesset after the 37th government formed (30.12.2022) until the 26th Knesset (9.11.2026), from KNS_PersonToPosition: ministers (incl. PM and deputy PMs) in/out of the government, MKs in/out of the Knesset. Role swaps on the same day are merged away. These are the days seats may have moved; the seats themselves are not in the data.",
+ "events": [
+  {
+   "day": "2023-01-01",
+   "change": "in",
+   "role": "mk",
+   "personId": 30867,
+   "name": "יצחק קרויזר"
+  },
+  {
+   "day": "2023-01-01",
+   "change": "out",
+   "role": "mk",
+   "personId": 30857,
+   "name": "עמיחי אליהו"
+  },
+  {
+   "day": "2023-01-02",
+   "change": "in",
+   "role": "minister",
+   "personId": 1025,
+   "name": "גילה גמליאל"
+  },
+  {
+   "day": "2023-01-02",
+   "change": "in",
+   "role": "minister",
+   "personId": 563,
+   "name": "מאיר פרוש"
+  },
+  {
+   "day": "2023-01-02",
+   "change": "in",
+   "role": "mk",
+   "personId": 30868,
+   "name": "יונתן מישרקי"
+  },
+  {
+   "day": "2023-01-03",
+   "change": "out",
+   "role": "mk",
+   "personId": 28513,
+   "name": "יואב בן צור"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "in",
+   "role": "mk",
+   "personId": 30672,
+   "name": "יצחק פינדרוס"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "in",
+   "role": "mk",
+   "personId": 30839,
+   "name": "דן אילוז"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "in",
+   "role": "mk",
+   "personId": 30710,
+   "name": "אריאל קלנר"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "out",
+   "role": "mk",
+   "personId": 30058,
+   "name": "מכלוף מיקי זוהר"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "out",
+   "role": "mk",
+   "personId": 556,
+   "name": "חיים כץ"
+  },
+  {
+   "day": "2023-01-06",
+   "change": "out",
+   "role": "mk",
+   "personId": 30846,
+   "name": "יצחק גולדקנופ"
+  },
+  {
+   "day": "2023-01-07",
+   "change": "in",
+   "role": "mk",
+   "personId": 30702,
+   "name": "חוה אתי עטייה"
+  },
+  {
+   "day": "2023-01-07",
+   "change": "out",
+   "role": "mk",
+   "personId": 30718,
+   "name": "עידית סילמן"
+  },
+  {
+   "day": "2023-01-16",
+   "change": "in",
+   "role": "minister",
+   "personId": 30708,
+   "name": "מאי גולן"
+  },
+  {
+   "day": "2023-01-17",
+   "change": "in",
+   "role": "mk",
+   "personId": 30711,
+   "name": "עמית הלוי"
+  },
+  {
+   "day": "2023-01-17",
+   "change": "out",
+   "role": "mk",
+   "personId": 30786,
+   "name": "עמיחי שיקלי"
+  },
+  {
+   "day": "2023-01-24",
+   "change": "out",
+   "role": "minister",
+   "personId": 2291,
+   "name": "אריה מכלוף דרעי"
+  },
+  {
+   "day": "2023-01-25",
+   "change": "in",
+   "role": "mk",
+   "personId": 30870,
+   "name": "משה רוט"
+  },
+  {
+   "day": "2023-01-25",
+   "change": "in",
+   "role": "mk",
+   "personId": 30768,
+   "name": "אליהו ברוכי"
+  },
+  {
+   "day": "2023-01-25",
+   "change": "out",
+   "role": "mk",
+   "personId": 11835,
+   "name": "אורי מקלב"
+  },
+  {
+   "day": "2023-01-25",
+   "change": "out",
+   "role": "mk",
+   "personId": 563,
+   "name": "מאיר פרוש"
+  },
+  {
+   "day": "2023-02-01",
+   "change": "in",
+   "role": "mk",
+   "personId": 30871,
+   "name": "שלי טל מירון"
+  },
+  {
+   "day": "2023-02-01",
+   "change": "out",
+   "role": "mk",
+   "personId": 23601,
+   "name": "יואל רזבוזוב"
+  },
+  {
+   "day": "2023-02-02",
+   "change": "in",
+   "role": "mk",
+   "personId": 30872,
+   "name": "סימון מושיאשוילי"
+  },
+  {
+   "day": "2023-02-02",
+   "change": "in",
+   "role": "mk",
+   "personId": 30873,
+   "name": "ארז מלול"
+  },
+  {
+   "day": "2023-02-02",
+   "change": "out",
+   "role": "mk",
+   "personId": 30804,
+   "name": "חיים ביטון"
+  },
+  {
+   "day": "2023-02-02",
+   "change": "out",
+   "role": "mk",
+   "personId": 1056,
+   "name": "יעקב מרגי"
+  },
+  {
+   "day": "2023-02-07",
+   "change": "in",
+   "role": "mk",
+   "personId": 30874,
+   "name": "צבי ידידיה סוכות"
+  },
+  {
+   "day": "2023-02-07",
+   "change": "out",
+   "role": "mk",
+   "personId": 30055,
+   "name": "בצלאל סמוטריץ'"
+  },
+  {
+   "day": "2023-02-09",
+   "change": "in",
+   "role": "mk",
+   "personId": 30875,
+   "name": "צגה מלקו"
+  },
+  {
+   "day": "2023-02-10",
+   "change": "out",
+   "role": "mk",
+   "personId": 12937,
+   "name": "אופיר אקוניס"
+  },
+  {
+   "day": "2023-02-15",
+   "change": "in",
+   "role": "mk",
+   "personId": 30876,
+   "name": "אושר שקלים"
+  },
+  {
+   "day": "2023-02-15",
+   "change": "in",
+   "role": "mk",
+   "personId": 30706,
+   "name": "קטי קטרין שטרית"
+  },
+  {
+   "day": "2023-02-15",
+   "change": "out",
+   "role": "mk",
+   "personId": 30083,
+   "name": "אלי כהן"
+  },
+  {
+   "day": "2023-02-15",
+   "change": "out",
+   "role": "mk",
+   "personId": 12959,
+   "name": "מירי מרים רגב"
+  },
+  {
+   "day": "2023-03-12",
+   "change": "in",
+   "role": "mk",
+   "personId": 30877,
+   "name": "משה פסל"
+  },
+  {
+   "day": "2023-03-12",
+   "change": "out",
+   "role": "mk",
+   "personId": 30809,
+   "name": "גלית דיסטל אטבריאן"
+  },
+  {
+   "day": "2023-03-26",
+   "change": "in",
+   "role": "mk",
+   "personId": 30879,
+   "name": "ששון ששי גואטה"
+  },
+  {
+   "day": "2023-03-26",
+   "change": "out",
+   "role": "mk",
+   "personId": 30057,
+   "name": "יואב קיש"
+  },
+  {
+   "day": "2023-03-28",
+   "change": "in",
+   "role": "minister",
+   "personId": 23564,
+   "name": "דוד אמסלם"
+  },
+  {
+   "day": "2023-03-31",
+   "change": "in",
+   "role": "mk",
+   "personId": 30880,
+   "name": "אביחי אברהם בוארון"
+  },
+  {
+   "day": "2023-03-31",
+   "change": "out",
+   "role": "mk",
+   "personId": 23564,
+   "name": "דוד אמסלם"
+  },
+  {
+   "day": "2023-04-19",
+   "change": "in",
+   "role": "minister",
+   "personId": 30660,
+   "name": "משה ארבל"
+  },
+  {
+   "day": "2023-08-01",
+   "change": "in",
+   "role": "mk",
+   "personId": 30881,
+   "name": "ירון לוי"
+  },
+  {
+   "day": "2023-08-01",
+   "change": "out",
+   "role": "mk",
+   "personId": 30681,
+   "name": "אורנה ברביבאי"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 30657,
+   "name": "בנימין גנץ"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 1027,
+   "name": "גדעון סער"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 30683,
+   "name": "חילי טרופר"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 30082,
+   "name": "יפעת שאשא ביטון"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 30765,
+   "name": "אוריאל בוסו"
+  },
+  {
+   "day": "2023-10-12",
+   "change": "in",
+   "role": "minister",
+   "personId": 30836,
+   "name": "גדי איזנקוט"
+  },
+  {
+   "day": "2023-10-14",
+   "change": "out",
+   "role": "minister",
+   "personId": 30809,
+   "name": "גלית דיסטל אטבריאן"
+  },
+  {
+   "day": "2023-10-15",
+   "change": "in",
+   "role": "mk",
+   "personId": 30809,
+   "name": "גלית דיסטל אטבריאן"
+  },
+  {
+   "day": "2023-10-15",
+   "change": "out",
+   "role": "mk",
+   "personId": 30880,
+   "name": "אביחי אברהם בוארון"
+  },
+  {
+   "day": "2024-03-17",
+   "change": "out",
+   "role": "minister",
+   "personId": 12937,
+   "name": "אופיר אקוניס"
+  },
+  {
+   "day": "2024-03-27",
+   "change": "out",
+   "role": "minister",
+   "personId": 1027,
+   "name": "גדעון סער"
+  },
+  {
+   "day": "2024-03-27",
+   "change": "out",
+   "role": "minister",
+   "personId": 30082,
+   "name": "יפעת שאשא ביטון"
+  },
+  {
+   "day": "2024-06-13",
+   "change": "out",
+   "role": "minister",
+   "personId": 30657,
+   "name": "בנימין גנץ"
+  },
+  {
+   "day": "2024-06-13",
+   "change": "out",
+   "role": "minister",
+   "personId": 30683,
+   "name": "חילי טרופר"
+  },
+  {
+   "day": "2024-06-13",
+   "change": "out",
+   "role": "minister",
+   "personId": 30836,
+   "name": "גדי איזנקוט"
+  },
+  {
+   "day": "2024-06-30",
+   "change": "in",
+   "role": "mk",
+   "personId": 30880,
+   "name": "אביחי אברהם בוארון"
+  },
+  {
+   "day": "2024-06-30",
+   "change": "out",
+   "role": "mk",
+   "personId": 12944,
+   "name": "דני דנון"
+  },
+  {
+   "day": "2024-07-05",
+   "change": "in",
+   "role": "mk",
+   "personId": 30799,
+   "name": "מישל בוסקילה"
+  },
+  {
+   "day": "2024-07-05",
+   "change": "out",
+   "role": "mk",
+   "personId": 30082,
+   "name": "יפעת שאשא ביטון"
+  },
+  {
+   "day": "2024-09-30",
+   "change": "in",
+   "role": "minister",
+   "personId": 1027,
+   "name": "גדעון סער"
+  },
+  {
+   "day": "2024-11-08",
+   "change": "in",
+   "role": "minister",
+   "personId": 4397,
+   "name": "זאב אלקין"
+  },
+  {
+   "day": "2024-11-08",
+   "change": "out",
+   "role": "minister",
+   "personId": 30077,
+   "name": "יואב גלנט"
+  },
+  {
+   "day": "2025-01-05",
+   "change": "in",
+   "role": "mk",
+   "personId": 30893,
+   "name": "עפיף עבד"
+  },
+  {
+   "day": "2025-01-05",
+   "change": "out",
+   "role": "mk",
+   "personId": 30077,
+   "name": "יואב גלנט"
+  },
+  {
+   "day": "2025-01-21",
+   "change": "out",
+   "role": "minister",
+   "personId": 30811,
+   "name": "איתמר בן גביר"
+  },
+  {
+   "day": "2025-01-21",
+   "change": "out",
+   "role": "minister",
+   "personId": 30847,
+   "name": "יצחק שמעון וסרלאוף"
+  },
+  {
+   "day": "2025-01-21",
+   "change": "out",
+   "role": "minister",
+   "personId": 30857,
+   "name": "עמיחי אליהו"
+  },
+  {
+   "day": "2025-01-21",
+   "change": "in",
+   "role": "mk",
+   "personId": 30857,
+   "name": "עמיחי אליהו"
+  },
+  {
+   "day": "2025-01-21",
+   "change": "out",
+   "role": "mk",
+   "personId": 30874,
+   "name": "צבי ידידיה סוכות"
+  },
+  {
+   "day": "2025-03-19",
+   "change": "in",
+   "role": "minister",
+   "personId": 30811,
+   "name": "איתמר בן גביר"
+  },
+  {
+   "day": "2025-03-19",
+   "change": "in",
+   "role": "minister",
+   "personId": 30847,
+   "name": "יצחק שמעון וסרלאוף"
+  },
+  {
+   "day": "2025-03-19",
+   "change": "in",
+   "role": "minister",
+   "personId": 30857,
+   "name": "עמיחי אליהו"
+  },
+  {
+   "day": "2025-04-06",
+   "change": "in",
+   "role": "mk",
+   "personId": 30874,
+   "name": "צבי ידידיה סוכות"
+  },
+  {
+   "day": "2025-04-06",
+   "change": "out",
+   "role": "mk",
+   "personId": 30833,
+   "name": "אלמוג כהן"
+  },
+  {
+   "day": "2025-06-15",
+   "change": "out",
+   "role": "minister",
+   "personId": 30846,
+   "name": "יצחק גולדקנופ"
+  },
+  {
+   "day": "2025-06-15",
+   "change": "in",
+   "role": "mk",
+   "personId": 30846,
+   "name": "יצחק גולדקנופ"
+  },
+  {
+   "day": "2025-06-15",
+   "change": "out",
+   "role": "mk",
+   "personId": 30768,
+   "name": "אליהו ברוכי"
+  },
+  {
+   "day": "2025-06-20",
+   "change": "in",
+   "role": "mk",
+   "personId": 30894,
+   "name": "סמיר בן סעיד"
+  },
+  {
+   "day": "2025-06-20",
+   "change": "out",
+   "role": "mk",
+   "personId": 30558,
+   "name": "יוסף עטאונה"
+  },
+  {
+   "day": "2025-07-01",
+   "change": "in",
+   "role": "mk",
+   "personId": 30768,
+   "name": "אליהו ברוכי"
+  },
+  {
+   "day": "2025-07-02",
+   "change": "out",
+   "role": "mk",
+   "personId": 30671,
+   "name": "יעקב טסלר"
+  },
+  {
+   "day": "2025-07-04",
+   "change": "in",
+   "role": "mk",
+   "personId": 30693,
+   "name": "איתן גינזבורג"
+  },
+  {
+   "day": "2025-07-04",
+   "change": "out",
+   "role": "mk",
+   "personId": 30836,
+   "name": "גדי איזנקוט"
+  },
+  {
+   "day": "2025-07-08",
+   "change": "in",
+   "role": "mk",
+   "personId": 30775,
+   "name": "יעל רון בן משה"
+  },
+  {
+   "day": "2025-07-08",
+   "change": "out",
+   "role": "mk",
+   "personId": 30662,
+   "name": "מתן כהנא"
+  },
+  {
+   "day": "2025-07-10",
+   "change": "in",
+   "role": "mk",
+   "personId": 22151,
+   "name": "אכרם חסון"
+  },
+  {
+   "day": "2025-07-10",
+   "change": "out",
+   "role": "mk",
+   "personId": 1027,
+   "name": "גדעון סער"
+  },
+  {
+   "day": "2025-07-16",
+   "change": "in",
+   "role": "mk",
+   "personId": 11835,
+   "name": "אורי מקלב"
+  },
+  {
+   "day": "2025-07-16",
+   "change": "out",
+   "role": "mk",
+   "personId": 30768,
+   "name": "אליהו ברוכי"
+  },
+  {
+   "day": "2025-07-17",
+   "change": "out",
+   "role": "minister",
+   "personId": 563,
+   "name": "מאיר פרוש"
+  },
+  {
+   "day": "2025-07-17",
+   "change": "in",
+   "role": "mk",
+   "personId": 30671,
+   "name": "יעקב טסלר"
+  },
+  {
+   "day": "2025-07-17",
+   "change": "in",
+   "role": "mk",
+   "personId": 563,
+   "name": "מאיר פרוש"
+  },
+  {
+   "day": "2025-07-17",
+   "change": "out",
+   "role": "mk",
+   "personId": 30672,
+   "name": "יצחק פינדרוס"
+  },
+  {
+   "day": "2025-07-17",
+   "change": "out",
+   "role": "mk",
+   "personId": 30870,
+   "name": "משה רוט"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "minister",
+   "personId": 30804,
+   "name": "חיים ביטון"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "minister",
+   "personId": 30470,
+   "name": "מיכאל מלכיאלי"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "minister",
+   "personId": 1056,
+   "name": "יעקב מרגי"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "minister",
+   "personId": 28513,
+   "name": "יואב בן צור"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "minister",
+   "personId": 30765,
+   "name": "אוריאל בוסו"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "in",
+   "role": "mk",
+   "personId": 30804,
+   "name": "חיים ביטון"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "in",
+   "role": "mk",
+   "personId": 28513,
+   "name": "יואב בן צור"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "in",
+   "role": "mk",
+   "personId": 1056,
+   "name": "יעקב מרגי"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "mk",
+   "personId": 30480,
+   "name": "אברהם בצלאל"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "mk",
+   "personId": 30872,
+   "name": "סימון מושיאשוילי"
+  },
+  {
+   "day": "2025-07-20",
+   "change": "out",
+   "role": "mk",
+   "personId": 30873,
+   "name": "ארז מלול"
+  },
+  {
+   "day": "2025-07-22",
+   "change": "out",
+   "role": "minister",
+   "personId": 30660,
+   "name": "משה ארבל"
+  },
+  {
+   "day": "2025-08-13",
+   "change": "in",
+   "role": "mk",
+   "personId": 30895,
+   "name": "עדי עזוז"
+  },
+  {
+   "day": "2025-08-13",
+   "change": "out",
+   "role": "mk",
+   "personId": 30721,
+   "name": "עידן רול"
+  },
+  {
+   "day": "2025-11-13",
+   "change": "out",
+   "role": "minister",
+   "personId": 30866,
+   "name": "רון דרמר"
+  },
+  {
+   "day": "2026-01-20",
+   "change": "out",
+   "role": "mk",
+   "personId": 1057,
+   "name": "ישראל אייכלר"
+  },
+  {
+   "day": "2026-01-21",
+   "change": "in",
+   "role": "mk",
+   "personId": 30672,
+   "name": "יצחק פינדרוס"
+  },
+  {
+   "day": "2026-05-19",
+   "change": "in",
+   "role": "mk",
+   "personId": 30873,
+   "name": "ארז מלול"
+  },
+  {
+   "day": "2026-05-19",
+   "change": "out",
+   "role": "mk",
+   "personId": 30660,
+   "name": "משה ארבל"
+  },
+  {
+   "day": "2026-06-07",
+   "change": "in",
+   "role": "mk",
+   "personId": 30916,
+   "name": "עוז חיים"
+  },
+  {
+   "day": "2026-06-07",
+   "change": "out",
+   "role": "mk",
+   "personId": 23639,
+   "name": "בועז טופורובסקי"
+  },
+  {
+   "day": "2026-07-28",
+   "change": "in",
+   "role": "mk",
+   "personId": 30917,
+   "name": "מוחמד אבו אל היג'א"
+  },
+  {
+   "day": "2026-07-28",
+   "change": "out",
+   "role": "mk",
+   "personId": 30780,
+   "name": "רון כץ"
+  },
+  {
+   "day": "2026-08-11",
+   "change": "in",
+   "role": "mk",
+   "personId": 30921,
+   "name": "מיכל סלבני כבביה"
+  },
+  {
+   "day": "2026-08-11",
+   "change": "out",
+   "role": "mk",
+   "personId": 30695,
+   "name": "יואב סגלוביץ'"
+  },
+  {
+   "day": "2026-08-13",
+   "change": "in",
+   "role": "mk",
+   "personId": 30922,
+   "name": "שבתאי קטש"
+  },
+  {
+   "day": "2026-08-13",
+   "change": "out",
+   "role": "mk",
+   "personId": 30839,
+   "name": "דן אילוז"
+  },
+  {
+   "day": "2026-09-09",
+   "change": "in",
+   "role": "mk",
+   "personId": 30923,
+   "name": "רוני מלכאי"
+  },
+  {
+   "day": "2026-09-09",
+   "change": "out",
+   "role": "mk",
+   "personId": 23591,
+   "name": "אלעזר שטרן"
+  }
+ ]
+}
