@@ -2,7 +2,8 @@ name: plenum-seating
 # Daily: the plenum seating from the Knesset site; a new dated copy in plenum-seating.json only when it changed
 on:
   schedule:
-    - cron: "45 4 * * *" # 06:45 / 07:45 Israel time
+    - cron: "0 5 * * *" # 07:00 Israel time (08:00 in summer): what changed the day before
+    - cron: "0 19 * * *" # 21:00 Israel time (22:00 in summer): changes made during the workday, dated the same day
   workflow_dispatch:
 permissions:
   contents: write
