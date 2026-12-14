@@ -1,5 +1,5 @@
 import unittest
-from plenum_seating import seat_number, merge, guard, MAX_LOST
+from plenum_seating import seat_number, merge, guard, with_ids, MAX_LOST
 
 A = [[1, "א", "ב", "ליכוד", 10], [2, "ג", "ד", "יש עתיד", 20]]
 
@@ -35,6 +35,11 @@ class T(unittest.TestCase):
         data = {}
         self.assertTrue(merge(data, A, "2026-12-14"))
         self.assertEqual(data["seatings"][0]["since"], "2026-12-14")
+
+    def test_with_ids(self):
+        self.assertEqual(with_ids(A, {1: 900}), [A[0] + [900], A[1] + [None]])
+        # A row that already had an id gets the new one, not a 7th field
+        self.assertEqual(with_ids([A[0] + [5]], {1: 900}), [A[0] + [900]])
 
     def test_guard_small_change_saves(self):
         data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-13", "seats": A}]}

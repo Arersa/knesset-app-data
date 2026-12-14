@@ -6,7 +6,9 @@ new dated seating only when who-sits-where changed. A partial read is never save
 read that loses more than MAX_LOST seats at once against the newest copy (the site answering with empty seats) is kept
 aside as "pending" and saved only when the next run sees the same seating (a real change stays; a bad answer does not).
 
-File: {"seatings": [{"since": first day seen, "last": last day seen, "seats": [[site id, first, last, faction, seat]]}]}
+File: {"seatings": [{"since": first day seen, "last": last day seen, "seats": [[site id, first, last, faction, seat, PersonID]]}]}
+PersonID = the Knesset data's id (KNS_MkSiteCode: SiteId -> KnsID), null when the site id is not there yet; the app matches by it
+before names (spellings differ between the site and the data).
 newest first. "since" is the day the change was first seen (the run is daily), not the exact day it happened.
 """
 import json
@@ -19,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 API = "https://knesset.gov.il/WebSiteApi/knessetapi/"
+ODATA = "https://knesset.gov.il/OdataV4/ParliamentInfo/"
 UA = "knesset-app-data (github.com/Arersa/knesset-app-data)"
 OUT = Path("plenum-seating.json")
 MIN_SEATED = 60  # fewer seats than this = the site answered badly, whatever the history says
@@ -84,6 +87,28 @@ def guard(data, seats, today):
     return "pending", today
 
 
+def person_ids():
+    """Knesset site id -> PersonID (KNS_MkSiteCode, ~1,200 rows, 100 a page). {} on failure: the seats are saved without ids"""
+    out, skip = {}, 0
+    try:
+        while True:
+            req = urllib.request.Request(f"{ODATA}KNS_MkSiteCode?$top=100&$skip={skip}", headers={"Accept": "application/json", "User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                rows = json.load(r)["value"]
+            out.update({row["SiteId"]: row["KnsID"] for row in rows})
+            if len(rows) < 100:
+                return out
+            skip += 100
+    except Exception as e:  # noqa: BLE001
+        print(f"person ids failed: {e}")
+        return {}
+
+
+def with_ids(seats, ids):
+    """Each seat row gets its PersonID as the 6th field (null when unknown)"""
+    return [s[:5] + [ids.get(s[0])] for s in seats]
+
+
 def read_seats():
     lobby = get("MkLobby/GetMkLobbyData?lang=he")
     if not lobby or not lobby.get("mks"):
@@ -103,7 +128,7 @@ def read_seats():
 
 
 def main():
-    seats = read_seats()
+    seats = with_ids(read_seats(), person_ids())
     if len(seats) < MIN_SEATED:
         print(f"only {len(seats)} seats: not saved")
         sys.exit(1)

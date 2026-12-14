@@ -6,7 +6,8 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   missing on video.knesset.gov.il. Built daily by the `plenum-youtube` workflow (needs the `YT_API_KEY` secret: a YouTube Data API v3 key).
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-youtube.json
 - `plenum-seating.json`: history of the plenum seating (who sits in which seat), because the Knesset site has only today's.
-  `seatings` newest first: `since` (first day seen), `last` (last day seen), `seats` = [site MkId, first, last, faction, seat].
+  `seatings` newest first: `since` (first day seen), `last` (last day seen), `seats` = [site MkId, first, last, faction, seat, PersonID]
+  (PersonID from KNS_MkSiteCode, null when not there yet).
   Built daily by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. A read that loses more
   than 15 seats at once is kept as `pending` and saved only if the next day's run sees the same (a bad answer from the site is not saved). Seeded with the
   seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
