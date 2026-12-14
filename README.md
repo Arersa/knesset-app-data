@@ -5,6 +5,11 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
 - `plenum-youtube.json`: plenum day → the Knesset channel's YouTube videos (id, title, live start/end, seconds), for recordings
   missing on video.knesset.gov.il. Built daily by the `plenum-youtube` workflow (needs the `YT_API_KEY` secret: a YouTube Data API v3 key).
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-youtube.json
+- `plenum-seating.json`: history of the plenum seating (who sits in which seat), because the Knesset site has only today's.
+  `seatings` newest first: `since` (first day seen), `last` (last day seen), `seats` = [site MkId, first, last, faction, seat].
+  Built daily by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. Seeded with the
+  seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
+  App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
 - Parked: protocol timings from YouTube auto-captions (YouTube blocks caption downloads from GitHub runners, tested 5.12.2026).
 
 `caption-test` workflow: checks whether YouTube auto-captions can be downloaded from GitHub runners.
