@@ -2,7 +2,9 @@
 Keeps the history of the Knesset plenum seating (plenum-seating.json). The Knesset site has only today's seating
 (GetMkDetailsContent PlenumSeatNumber per MK), and it changes when a government forms or an MK is replaced, so votes
 of past weeks need the seating of their day. Reads the lobby (current MKs + ministers), then each one's seat, and adds a
-new dated seating only when who-sits-where changed. A partial read is never saved.
+new dated seating only when who-sits-where changed. A partial read is never saved: a failed request stops the run, and a
+read that loses more than MAX_LOST seats at once against the newest copy (the site answering with empty seats) is kept
+aside as "pending" and saved only when the next run sees the same seating (a real change stays; a bad answer does not).
 
 File: {"seatings": [{"since": first day seen, "last": last day seen, "seats": [[site id, first, last, faction, seat]]}]}
 newest first. "since" is the day the change was first seen (the run is daily), not the exact day it happened.
@@ -19,7 +21,8 @@ from zoneinfo import ZoneInfo
 API = "https://knesset.gov.il/WebSiteApi/knessetapi/"
 UA = "knesset-app-data (github.com/Arersa/knesset-app-data)"
 OUT = Path("plenum-seating.json")
-MIN_SEATED = 100  # fewer seats than this = the site answered badly: keep the file as is
+MIN_SEATED = 60  # fewer seats than this = the site answered badly, whatever the history says
+MAX_LOST = 15  # more people losing their seat at once than this = wait for a second run to confirm
 
 
 def get(path, tries=3):
@@ -60,6 +63,27 @@ def merge(data, seats, today):
     return True
 
 
+def lost(prev, seats):
+    """People with a seat in prev and none now (left the Knesset, or the site gave them no seat)"""
+    now = {s[0] for s in seats}
+    return [s for s in prev if s[0] not in now]
+
+
+def guard(data, seats, today):
+    """'save', or 'pending' when the read loses more than MAX_LOST seats and was not seen before: data['pending'] keeps it.
+    A pending read seen again (same seating) is saved, dated from the day it was first seen."""
+    hist = data.get("seatings") or []
+    pend = data.get("pending")
+    if not hist or len(lost(hist[0]["seats"], seats)) <= MAX_LOST:
+        data.pop("pending", None)
+        return "save", today
+    if pend and key(pend["seats"]) == key(seats):
+        data.pop("pending", None)
+        return "save", pend["since"]
+    data["pending"] = {"since": today, "seats": seats}
+    return "pending", today
+
+
 def read_seats():
     lobby = get("MkLobby/GetMkLobbyData?lang=he")
     if not lobby or not lobby.get("mks"):
@@ -85,7 +109,15 @@ def main():
         sys.exit(1)
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d")
     data = json.loads(OUT.read_text()) if OUT.exists() else {"seatings": []}
-    changed = merge(data, seats, today)
+    action, since = guard(data, seats, today)
+    if action == "pending":
+        gone = lost(data["seatings"][0]["seats"], seats)
+        print(f"{len(gone)} seats lost at once: kept as pending until the next run confirms it")
+        changed = False
+    else:
+        changed = merge(data, seats, today)
+        if changed and since != today:
+            data["seatings"][0]["since"] = since
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print(("new seating" if changed else "same seating") + f"; {len(data['seatings'])} seatings in the file")
 

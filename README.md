@@ -7,7 +7,8 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-youtube.json
 - `plenum-seating.json`: history of the plenum seating (who sits in which seat), because the Knesset site has only today's.
   `seatings` newest first: `since` (first day seen), `last` (last day seen), `seats` = [site MkId, first, last, faction, seat].
-  Built daily by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. Seeded with the
+  Built daily by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. A read that loses more
+  than 15 seats at once is kept as `pending` and saved only if the next day's run sees the same (a bad answer from the site is not saved). Seeded with the
   seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
 - `research/knesset25/`: the 25th Knesset's seating rebuilt from two published maps (14.12.2026), not read by the app yet.

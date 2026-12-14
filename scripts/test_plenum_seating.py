@@ -1,5 +1,5 @@
 import unittest
-from plenum_seating import seat_number, merge
+from plenum_seating import seat_number, merge, guard, MAX_LOST
 
 A = [[1, "א", "ב", "ליכוד", 10], [2, "ג", "ד", "יש עתיד", 20]]
 
@@ -35,6 +35,31 @@ class T(unittest.TestCase):
         data = {}
         self.assertTrue(merge(data, A, "2026-12-14"))
         self.assertEqual(data["seatings"][0]["since"], "2026-12-14")
+
+    def test_guard_small_change_saves(self):
+        data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-13", "seats": A}]}
+        self.assertEqual(guard(data, A[:1], "2026-12-14"), ("save", "2026-12-14"))
+        self.assertNotIn("pending", data)
+
+    def test_guard_big_loss_waits_for_a_second_run(self):
+        many = [[i, "פ", "ל", "סיעה", i] for i in range(1, 121)]
+        data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-13", "seats": many}]}
+        few = many[: 120 - MAX_LOST - 1]
+        self.assertEqual(guard(data, few, "2026-12-14"), ("pending", "2026-12-14"))
+        self.assertEqual(data["pending"]["since"], "2026-12-14")
+        # The next run sees the same: saved, from the day it was first seen
+        self.assertEqual(guard(data, few, "2026-12-15"), ("save", "2026-12-14"))
+        self.assertNotIn("pending", data)
+
+    def test_guard_bad_answer_then_normal(self):
+        many = [[i, "פ", "ל", "סיעה", i] for i in range(1, 121)]
+        data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-13", "seats": many}]}
+        guard(data, many[:90], "2026-12-14")
+        self.assertIn("pending", data)
+        # A different big loss is pending again (not saved); the normal seating clears it
+        self.assertEqual(guard(data, many[:80], "2026-12-15")[0], "pending")
+        self.assertEqual(guard(data, many, "2026-12-16"), ("save", "2026-12-16"))
+        self.assertNotIn("pending", data)
 
 
 if __name__ == "__main__":
