@@ -12,8 +12,10 @@ before names (spellings differ between the site and the data).
 newest first. "since" is the day the change was first seen (the run is daily), not the exact day it happened.
 """
 import json
+import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -104,9 +106,100 @@ def person_ids():
         return {}
 
 
+def odata(path):
+    """All rows of an OData V4 query (100 a page)"""
+    out, skip = [], 0
+    while True:
+        sep = "&" if "?" in path else "?"
+        req = urllib.request.Request(f"{ODATA}{path}{sep}$skip={skip}", headers={"Accept": "application/json", "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            rows = json.load(r)["value"]
+        out += rows
+        if len(rows) < 100:
+            return out
+        skip += 100
+
+
+def people_by_id(ids):
+    """KNS_Person names by PersonID, 10 ids a request (longer filters fail)"""
+    ids, out = sorted(set(i for i in ids if i)), {}
+    for i in range(0, len(ids), 10):
+        f = urllib.parse.quote(" or ".join(f"Id eq {x}" for x in ids[i:i + 10]))
+        out.update({p["Id"]: p for p in odata(f"KNS_Person?$select=Id,FirstName,LastName&$filter={f}")})
+    return out
+
+
+def knesset_mks():
+    """Everyone who has been an MK in the current Knesset: PersonID -> KNS_Person row ({} on failure)"""
+    try:
+        now = odata("KNS_PersonToPosition?$select=KnessetNum&$top=1&$filter=" + urllib.parse.quote("PositionID eq 54 and IsCurrent eq true"))
+        k = max(r["KnessetNum"] for r in now)
+        rows = odata("KNS_PersonToPosition?$select=PersonID&$filter=" + urllib.parse.quote(f"PositionID eq 54 and KnessetNum eq {k}"))
+        return people_by_id(r["PersonID"] for r in rows)
+    except Exception as e:  # noqa: BLE001
+        print(f"MKs failed: {e}")
+        return {}
+
+
+NIQQUD = re.compile("[\u0591-\u05C7]")
+
+
+def norm(t):
+    """Hebrew name for comparing: no vowel marks, quotes or hyphens, single spaces"""
+    return re.sub(r"\s+", " ", re.sub("[\"'\u05F3\u05F4-]", " ", NIQQUD.sub("", t or ""))).strip()
+
+
+def name_forms(first, last):
+    """The full names a person may go by: 'first last', also with the bracketed first name ('יאיא (יאיר)') or without it.
+    The site's ministers list has no first name: the full name is in last."""
+    first = first or ""
+    firsts = {norm(first), norm(re.sub(r"\([^)]*\)", "", first))} | {norm(m) for m in re.findall(r"\(([^)]*)\)", first)}
+    return {norm(f"{f} {last or ''}") for f in firsts}
+
+
+def same_name(a, b):
+    """The same full name, or one adds a word at the end (the site's 'אוחנה חכמון' for 'אוחנה')"""
+    return any(x == y or x.startswith(y + " ") or y.startswith(x + " ") for x in a for y in b if x and y)
+
+
+def resolve_ids(seats, mks, known):
+    """
+    Each seat row's PersonID as the 6th field. KNS_MkSiteCode.KnsID (the 6th field coming in) is not the PersonID for most MKs
+    of the 26th Knesset (found 14.12.2026), so: the MK of this Knesset with the same name (one only); else the KnsID when it is a
+    person with that name (known: KNS_Person rows, e.g. a minister who is not an MK this term); else null.
+    """
+    out = []
+    for s in seats:
+        forms = name_forms(s[1], s[2])
+        hits = [pid for pid, p in mks.items() if same_name(forms, name_forms(p["FirstName"], p["LastName"]))]
+        kns = s[5] if len(s) > 5 else None
+        p = known.get(kns)
+        pid = hits[0] if len(hits) == 1 else kns if p and same_name(forms, name_forms(p["FirstName"], p["LastName"])) else None
+        out.append(s[:5] + [pid])
+    return out
+
+
 def with_ids(seats, ids):
-    """Each seat row gets its PersonID as the 6th field (null when unknown)"""
-    return [s[:5] + [ids.get(s[0])] for s in seats]
+    """Each seat row gets its PersonID as the 6th field (null when unknown): by site id from KNS_MkSiteCode, then checked by name"""
+    raw = [s[:5] + [ids.get(s[0])] for s in seats]
+    return resolve_ids(raw, knesset_mks(), people_by_id_safe(s[5] for s in raw))
+
+
+def people_by_id_safe(ids):
+    try:
+        return people_by_id(ids)
+    except Exception as e:  # noqa: BLE001
+        print(f"people failed: {e}")
+        return {}
+
+
+def fix_ids(data):
+    """Re-check the PersonIDs of every saved seating (python plenum_seating.py --fix-ids)"""
+    mks = knesset_mks()
+    known = people_by_id_safe(s[5] for c in data["seatings"] for s in c["seats"] if len(s) > 5)
+    for c in data["seatings"]:
+        c["seats"] = resolve_ids(c["seats"], mks, known)
+    return data
 
 
 def read_seats():
@@ -148,4 +241,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--fix-ids"]:
+        OUT.write_text(json.dumps(fix_ids(json.loads(OUT.read_text())), ensure_ascii=False, indent=1) + "\n")
+    else:
+        main()

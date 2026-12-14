@@ -1,5 +1,7 @@
 import unittest
-from plenum_seating import seat_number, merge, guard, with_ids, MAX_LOST
+from unittest import mock
+import plenum_seating
+from plenum_seating import seat_number, merge, guard, with_ids, resolve_ids, MAX_LOST
 
 A = [[1, "א", "ב", "ליכוד", 10], [2, "ג", "ד", "יש עתיד", 20]]
 
@@ -37,9 +39,26 @@ class T(unittest.TestCase):
         self.assertEqual(data["seatings"][0]["since"], "2026-12-14")
 
     def test_with_ids(self):
-        self.assertEqual(with_ids(A, {1: 900}), [A[0] + [900], A[1] + [None]])
-        # A row that already had an id gets the new one, not a 7th field
-        self.assertEqual(with_ids([A[0] + [5]], {1: 900}), [A[0] + [900]])
+        # The site id's KnsID is kept only when it is a person with that name; no lookups here
+        known = {900: {"FirstName": "א", "LastName": "ב"}}
+        with mock.patch.object(plenum_seating, "knesset_mks", return_value={}), mock.patch.object(plenum_seating, "people_by_id_safe", return_value=known):
+            self.assertEqual(with_ids(A, {1: 900, 2: 901}), [A[0] + [900], A[1] + [None]])
+            # A row that already had an id gets the new one, not a 7th field
+            self.assertEqual(with_ids([A[0] + [5]], {1: 900}), [A[0] + [900]])
+
+    def test_resolve_ids(self):
+        P = lambda f, l: {"FirstName": f, "LastName": l}  # noqa: E731
+        mks = {30662: P("מתן", "כהנא"), 30969: P("טל", "אוחנה"), 30929: P("יאיא (יאיר)", "פינק"), 1: P("משה", "כהן"), 2: P("משה", "כהן")}
+        seats = [
+            [1030, "מתן", "כהנא", "f", 1, 32208],  # a KnsID that is no person: the MK by name
+            [1138, "טל", "אוחנה חכמון", "f", 2, 35811],  # the site adds a word to the last name
+            [1173, "\u05b7יאיא (יאיר)", "פינק", "f", 3, None],  # a vowel mark on the site
+            [771, "", "אבי דיכטר", "f", 4, 4395],  # a minister who is not an MK this term: the KnsID, checked by name
+            [5, "משה", "כהן", "f", 5, None],  # two MKs with that name: unknown
+            [6, "", "אופיר סופר", "f", 6, 99],  # 99 is someone else: unknown
+        ]
+        known = {4395: P("אבי", "דיכטר"), 99: P("דוד", "לוי")}
+        self.assertEqual([s[5] for s in resolve_ids(seats, mks, known)], [30662, 30969, 30929, 4395, None, None])
 
     def test_guard_small_change_saves(self):
         data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-13", "seats": A}]}
