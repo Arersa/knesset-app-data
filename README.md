@@ -10,6 +10,7 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   Built daily by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. Seeded with the
   seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
+- `research/knesset25/`: the 25th Knesset's seating rebuilt from two published maps (14.12.2026), not read by the app yet.
 - Parked: protocol timings from YouTube auto-captions (YouTube blocks caption downloads from GitHub runners, tested 5.12.2026).
 
 `caption-test` workflow: checks whether YouTube auto-captions can be downloaded from GitHub runners.

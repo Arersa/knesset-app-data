@@ -1,0 +1,628 @@
+{
+ "knesset": 25,
+ "valid": "from 2022-12-30 (the 37th government); changes during the term are in moves.json",
+ "source": "Knesset spokesperson map \"updated to 30.12.22\", published by Srugim 29.12.2022: https://www.srugim.co.il/747455",
+ "check": "Knesset site last seats (read 14.12.2026) of 52 people who left: 9 same; the rest moved later (moves.json)",
+ "reading": "by eye from the image, names matched to KNS_Person",
+ "seat1": "the Speaker's chair",
+ "seats": [
+  {
+   "seat": 1,
+   "name": "אמיר אוחנה",
+   "personId": 30300
+  },
+  {
+   "seat": 2,
+   "name": "אורית מלכה סטרוק",
+   "personId": 23551
+  },
+  {
+   "seat": 4,
+   "name": "יצחק שמעון וסרלאוף",
+   "personId": 30847
+  },
+  {
+   "seat": 5,
+   "name": "מיכאל מלכיאלי",
+   "personId": 30470
+  },
+  {
+   "seat": 6,
+   "name": "אופיר סופר",
+   "personId": 30717
+  },
+  {
+   "seat": 7,
+   "name": "עמיחי שיקלי",
+   "personId": 30786
+  },
+  {
+   "seat": 8,
+   "name": "יצחק גולדקנופ",
+   "personId": 30846
+  },
+  {
+   "seat": 9,
+   "name": "ישראל כץ",
+   "personId": 468
+  },
+  {
+   "seat": 10,
+   "name": "ניר ברקת",
+   "personId": 30700
+  },
+  {
+   "seat": 11,
+   "name": "מירי מרים רגב",
+   "personId": 12959
+  },
+  {
+   "seat": 12,
+   "name": "איתמר בן גביר",
+   "personId": 30811
+  },
+  {
+   "seat": 13,
+   "name": "אלי כהן",
+   "personId": 30083
+  },
+  {
+   "seat": 14,
+   "name": "יריב לוין",
+   "personId": 12951
+  },
+  {
+   "seat": 15,
+   "name": "בנימין נתניהו",
+   "personId": 965
+  },
+  {
+   "seat": 16,
+   "name": "אריה מכלוף דרעי",
+   "personId": 2291
+  },
+  {
+   "seat": 17,
+   "name": "יואב גלנט",
+   "personId": 30077
+  },
+  {
+   "seat": 18,
+   "name": "בצלאל סמוטריץ'",
+   "personId": 30055
+  },
+  {
+   "seat": 19,
+   "name": "יואב קיש",
+   "personId": 30057
+  },
+  {
+   "seat": 20,
+   "name": "יעקב מרגי",
+   "personId": 1056
+  },
+  {
+   "seat": 21,
+   "name": "שלמה קרעי",
+   "personId": 30704
+  },
+  {
+   "seat": 22,
+   "name": "עידית סילמן",
+   "personId": 30718
+  },
+  {
+   "seat": 23,
+   "name": "אבי דיכטר",
+   "personId": 4395
+  },
+  {
+   "seat": 24,
+   "name": "מכלוף מיקי זוהר",
+   "personId": 30058
+  },
+  {
+   "seat": 25,
+   "name": "חיים כץ",
+   "personId": 556
+  },
+  {
+   "seat": 26,
+   "name": "אופיר אקוניס",
+   "personId": 12937
+  },
+  {
+   "seat": 27,
+   "name": "יואב בן צור",
+   "personId": 28513
+  },
+  {
+   "seat": 28,
+   "name": "עמיחי אליהו",
+   "personId": 30857
+  },
+  {
+   "seat": 29,
+   "name": "יאיר לפיד",
+   "personId": 23594
+  },
+  {
+   "seat": 30,
+   "name": "אורנה ברביבאי",
+   "personId": 30681
+  },
+  {
+   "seat": 31,
+   "name": "מאיר כהן",
+   "personId": 23597
+  },
+  {
+   "seat": 32,
+   "name": "מירב כהן",
+   "personId": 30686
+  },
+  {
+   "seat": 33,
+   "name": "גדי איזנקוט",
+   "personId": 30836
+  },
+  {
+   "seat": 34,
+   "name": "גדעון סער",
+   "personId": 1027
+  },
+  {
+   "seat": 35,
+   "name": "בנימין גנץ",
+   "personId": 30657
+  },
+  {
+   "seat": 36,
+   "name": "קארין אלהרר",
+   "personId": 23631
+  },
+  {
+   "seat": 37,
+   "name": "יואל רזבוזוב",
+   "personId": 23601
+  },
+  {
+   "seat": 38,
+   "name": "אלעזר שטרן",
+   "personId": 23591
+  },
+  {
+   "seat": 39,
+   "name": "מיקי לוי",
+   "personId": 23632
+  },
+  {
+   "seat": 40,
+   "name": "מירב בן ארי",
+   "personId": 30102
+  },
+  {
+   "seat": 41,
+   "name": "רם בן ברק",
+   "personId": 30691
+  },
+  {
+   "seat": 42,
+   "name": "יואב סגלוביץ'",
+   "personId": 30695
+  },
+  {
+   "seat": 43,
+   "name": "יפעת שאשא ביטון",
+   "personId": 30082
+  },
+  {
+   "seat": 44,
+   "name": "פנינה תמנו",
+   "personId": 23635
+  },
+  {
+   "seat": 45,
+   "name": "בועז טופורובסקי",
+   "personId": 23639
+  },
+  {
+   "seat": 46,
+   "name": "מיכל שיר סגמן",
+   "personId": 30705
+  },
+  {
+   "seat": 47,
+   "name": "עידן רול",
+   "personId": 30721
+  },
+  {
+   "seat": 48,
+   "name": "יוראי להב הרצנו",
+   "personId": 30720
+  },
+  {
+   "seat": 49,
+   "name": "ולדימיר בליאק",
+   "personId": 30776
+  },
+  {
+   "seat": 50,
+   "name": "רון כץ",
+   "personId": 30780
+  },
+  {
+   "seat": 51,
+   "name": "מטי צרפתי הרכבי",
+   "personId": 30851
+  },
+  {
+   "seat": 52,
+   "name": "מתן כהנא",
+   "personId": 30662
+  },
+  {
+   "seat": 53,
+   "name": "מיכאל מרדכי ביטון",
+   "personId": 30682
+  },
+  {
+   "seat": 54,
+   "name": "זאב אלקין",
+   "personId": 4397
+  },
+  {
+   "seat": 55,
+   "name": "חילי טרופר",
+   "personId": 30683
+  },
+  {
+   "seat": 56,
+   "name": "טטיאנה מזרסקי",
+   "personId": 30782
+  },
+  {
+   "seat": 57,
+   "name": "יסמין פרידמן",
+   "personId": 30783
+  },
+  {
+   "seat": 58,
+   "name": "דבי ביטון",
+   "personId": 30837
+  },
+  {
+   "seat": 59,
+   "name": "משה טור פז",
+   "personId": 30777
+  },
+  {
+   "seat": 60,
+   "name": "סימון דוידסון",
+   "personId": 30820
+  },
+  {
+   "seat": 61,
+   "name": "נאור שירי",
+   "personId": 30854
+  },
+  {
+   "seat": 64,
+   "name": "אלון שוסטר",
+   "personId": 30694
+  },
+  {
+   "seat": 65,
+   "name": "שרן מרים השכל",
+   "personId": 30118
+  },
+  {
+   "seat": 66,
+   "name": "אורית פרקש הכהן",
+   "personId": 30685
+  },
+  {
+   "seat": 69,
+   "name": "דוד אמסלם",
+   "personId": 23564
+  },
+  {
+   "seat": 70,
+   "name": "דני דנון",
+   "personId": 12944
+  },
+  {
+   "seat": 71,
+   "name": "דוד ביטן",
+   "personId": 23558
+  },
+  {
+   "seat": 72,
+   "name": "משה ארבל",
+   "personId": 30660
+  },
+  {
+   "seat": 73,
+   "name": "שמחה רוטמן",
+   "personId": 30812
+  },
+  {
+   "seat": 74,
+   "name": "אלמוג כהן",
+   "personId": 30833
+  },
+  {
+   "seat": 75,
+   "name": "משה גפני",
+   "personId": 526
+  },
+  {
+   "seat": 76,
+   "name": "יולי יואל אדלשטיין",
+   "personId": 532
+  },
+  {
+   "seat": 77,
+   "name": "אליהו רביבו",
+   "personId": 30832
+  },
+  {
+   "seat": 78,
+   "name": "ניסים ואטורי",
+   "personId": 30772
+  },
+  {
+   "seat": 79,
+   "name": "ינון אזולאי",
+   "personId": 30601
+  },
+  {
+   "seat": 80,
+   "name": "משה אבוטבול",
+   "personId": 30749
+  },
+  {
+   "seat": 81,
+   "name": "מיכל מרים וולדיגר",
+   "personId": 30810
+  },
+  {
+   "seat": 82,
+   "name": "צביקה פוגל",
+   "personId": 30859
+  },
+  {
+   "seat": 83,
+   "name": "מאיר פרוש",
+   "personId": 563
+  },
+  {
+   "seat": 84,
+   "name": "אבי מעוז",
+   "personId": 30814
+  },
+  {
+   "seat": 85,
+   "name": "שלום דנינו",
+   "personId": 30861
+  },
+  {
+   "seat": 86,
+   "name": "טלי גוטליב",
+   "personId": 30860
+  },
+  {
+   "seat": 87,
+   "name": "חנוך דב מלביצקי",
+   "personId": 30842
+  },
+  {
+   "seat": 88,
+   "name": "בועז ביסמוט",
+   "personId": 30835
+  },
+  {
+   "seat": 89,
+   "name": "משה סעדה",
+   "personId": 30853
+  },
+  {
+   "seat": 90,
+   "name": "אוריאל בוסו",
+   "personId": 30765
+  },
+  {
+   "seat": 91,
+   "name": "יוסף טייב",
+   "personId": 30770
+  },
+  {
+   "seat": 92,
+   "name": "לימור סון הר מלך",
+   "personId": 30849
+  },
+  {
+   "seat": 93,
+   "name": "אוהד טל",
+   "personId": 30830
+  },
+  {
+   "seat": 94,
+   "name": "אורי מקלב",
+   "personId": 11835
+  },
+  {
+   "seat": 95,
+   "name": "יעקב טסלר",
+   "personId": 30671
+  },
+  {
+   "seat": 96,
+   "name": "אלי דלל",
+   "personId": 30831
+  },
+  {
+   "seat": 97,
+   "name": "גילה גמליאל",
+   "personId": 1025
+  },
+  {
+   "seat": 98,
+   "name": "אופיר כץ",
+   "personId": 30701
+  },
+  {
+   "seat": 99,
+   "name": "מאי גולן",
+   "personId": 30708
+  },
+  {
+   "seat": 103,
+   "name": "אברהם בצלאל",
+   "personId": 30480
+  },
+  {
+   "seat": 105,
+   "name": "משה סולומון",
+   "personId": 30852
+  },
+  {
+   "seat": 107,
+   "name": "יעקב אשר",
+   "personId": 23641
+  },
+  {
+   "seat": 108,
+   "name": "ישראל אייכלר",
+   "personId": 1057
+  },
+  {
+   "seat": 111,
+   "name": "חיים ביטון",
+   "personId": 30804
+  },
+  {
+   "seat": 112,
+   "name": "רון דרמר",
+   "personId": 30866
+  },
+  {
+   "seat": 113,
+   "name": "גלית דיסטל אטבריאן",
+   "personId": 30809
+  },
+  {
+   "seat": 115,
+   "name": "איימן עודה",
+   "personId": 30066
+  },
+  {
+   "seat": 116,
+   "name": "אחמד טיבי",
+   "personId": 560
+  },
+  {
+   "seat": 117,
+   "name": "מרב מיכאלי",
+   "personId": 23565
+  },
+  {
+   "seat": 118,
+   "name": "נעמה לזימי",
+   "personId": 30106
+  },
+  {
+   "seat": 119,
+   "name": "ווליד טאהא",
+   "personId": 30752
+  },
+  {
+   "seat": 120,
+   "name": "מנסור עבאס",
+   "personId": 30713
+  },
+  {
+   "seat": 121,
+   "name": "עודד פורר",
+   "personId": 30121
+  },
+  {
+   "seat": 122,
+   "name": "אביגדור ליברמן",
+   "personId": 427
+  },
+  {
+   "seat": 123,
+   "name": "עאידה תומא סלימאן",
+   "personId": 30067
+  },
+  {
+   "seat": 124,
+   "name": "עופר כסיף",
+   "personId": 30719
+  },
+  {
+   "seat": 125,
+   "name": "גלעד קריב",
+   "personId": 30807
+  },
+  {
+   "seat": 126,
+   "name": "אפרת רייטן מרום",
+   "personId": 30808
+  },
+  {
+   "seat": 127,
+   "name": "יאסר חוג'יראת",
+   "personId": 30843
+  },
+  {
+   "seat": 128,
+   "name": "אימאן ח'טיב יאסין",
+   "personId": 30758
+  },
+  {
+   "seat": 129,
+   "name": "ואליד אלהואשלה",
+   "personId": 30840
+  },
+  {
+   "seat": 130,
+   "name": "יוליה מלינובסקי",
+   "personId": 23560
+  },
+  {
+   "seat": 131,
+   "name": "שרון ניר",
+   "personId": 30863
+  },
+  {
+   "seat": 132,
+   "name": "יבגני סובה",
+   "personId": 30722
+  }
+ ],
+ "unsure": {
+  "backRowLeftToRight": {
+   "note": "16 cells on the map, 12 in our layout (133-144): numbering unknown",
+   "cells": [
+    null,
+    null,
+    null,
+    null,
+    "יוסף עטאונה",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "חמד עמאר",
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}
