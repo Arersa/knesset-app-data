@@ -4,8 +4,8 @@ on:
   schedule:
     # GitHub starts scheduled runs late, often by hours (seen 4-6 h in 12.2026), most of all at the top of the hour: odd minutes,
     # and early enough that a late evening run still lands before midnight (a change is dated by the day of the run)
-    - cron: "14 2 * * *" # 04:14 Israel time (05:14 in summer): what changed the day before
-    - cron: "37 16 * * *" # 18:37 Israel time (19:37 in summer): changes made during the workday, dated the same day
+    - cron: "5 3 * * *" # 05:05 Israel time (06:05 in summer): what changed the day before
+    - cron: "18 16 * * *" # 18:18 Israel time (19:18 in summer): changes made during the workday, dated the same day
   workflow_dispatch:
 permissions:
   contents: write
