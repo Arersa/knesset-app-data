@@ -2,8 +2,10 @@ name: plenum-seating
 # Daily: the plenum seating from the Knesset site; a new dated copy in plenum-seating.json only when it changed
 on:
   schedule:
-    - cron: "0 5 * * *" # 07:00 Israel time (08:00 in summer): what changed the day before
-    - cron: "0 19 * * *" # 21:00 Israel time (22:00 in summer): changes made during the workday, dated the same day
+    # GitHub starts scheduled runs late, often by hours (seen 4-6 h in 12.2026), most of all at the top of the hour: odd minutes,
+    # and early enough that a late evening run still lands before midnight (a change is dated by the day of the run)
+    - cron: "14 2 * * *" # 04:14 Israel time (05:14 in summer): what changed the day before
+    - cron: "37 16 * * *" # 18:37 Israel time (19:37 in summer): changes made during the workday, dated the same day
   workflow_dispatch:
 permissions:
   contents: write
