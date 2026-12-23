@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 import plenum_seating
-from plenum_seating import seat_number, people_of, merge, guard, with_ids, resolve_ids, MAX_LOST
+from plenum_seating import seat_number, people_of, check_lobby, shared_seats, alerts, merge, guard, with_ids, resolve_ids, MAX_LOST
 
 A = [[1, "א", "ב", "ליכוד", 10], [2, "ג", "ד", "יש עתיד", 20]]
 
@@ -32,6 +32,27 @@ class T(unittest.TestCase):
         self.assertEqual(people[1]["FactionName"], "ליכוד")
         self.assertEqual((people[878]["Lastname"], people[878]["FactionName"]), ("יאיר לפיד", None))
         self.assertEqual(list(people_of({"mks": lobby["mks"]})), [1])
+
+    def test_check_lobby(self):
+        mk = {"MkId": 1, "Firstname": "א", "Lastname": "ב", "FactionName": "ליכוד"}
+        gov = {"MkId": 2, "Fullname": "ג ד", "IsMk": True}
+        check_lobby({"mks": [mk], "governmentPositions": [gov]})  # no minister outside the Knesset is fine
+        for bad in (None, {"mks": []}, {"mks": [mk]}, {"mks": [mk], "governmentPositions": []}, {"mks": [mk], "governmentPositions": [{"MkId": 2, "Fullname": "ג ד"}]}):
+            with self.assertRaises(RuntimeError):
+                check_lobby(bad)
+
+    def test_shared_seats(self):
+        self.assertEqual(shared_seats([*A, [3, "ה", "ו", "ש\"ס", 20]]), {20: ["ג ד", "ה ו"]})
+
+    def test_alerts(self):
+        minister = [3, "", "ה ו", None, 13]
+        old = [{"seats": [*A, minister]}]
+        self.assertEqual(alerts([], A), [])
+        self.assertEqual(alerts(old, [*A, minister]), [])
+        self.assertIn("no seated minister", alerts(old, A)[0])
+        self.assertIn("[21]", alerts(old, [*A, minister, [4, "ז", "ח", "x", 21]])[0])
+        # Said once: the next run has this copy
+        self.assertEqual(alerts([{"seats": A}, *old], A), [])
 
     def test_same_seating_moves_last(self):
         data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-11", "seats": A}]}

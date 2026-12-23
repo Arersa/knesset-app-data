@@ -26,6 +26,7 @@ API = "https://knesset.gov.il/WebSiteApi/knessetapi/"
 ODATA = "https://knesset.gov.il/OdataV4/ParliamentInfo/"
 UA = "knesset-app-data (github.com/Arersa/knesset-app-data)"
 OUT = Path("plenum-seating.json")
+ALERT = Path("seating-alert.txt")  # not committed: the workflow fails after saving when it is there, so GitHub mails it
 MIN_SEATED = 60  # fewer seats than this = the site answered badly, whatever the history says
 MAX_LOST = 15  # more people losing their seat at once than this = wait for a second run to confirm
 
@@ -213,10 +214,45 @@ def people_of(lobby):
     return people
 
 
-def read_seats():
-    lobby = get("MkLobby/GetMkLobbyData?lang=he")
+def check_lobby(lobby):
+    """The fields the job reads are there; else stop, nothing saved (the ministers were lost for 11 days in 12.2026 with every run green)"""
     if not lobby or not lobby.get("mks"):
         raise RuntimeError("lobby: empty response")
+    gov = lobby.get("governmentPositions")
+    if not gov:
+        raise RuntimeError("lobby: no governmentPositions (the ministers' list): did the site change?")
+    for name, rows, fields in (("mks", lobby["mks"], ("MkId", "Firstname", "Lastname", "FactionName")), ("governmentPositions", gov, ("MkId", "Fullname", "IsMk"))):
+        missing = [f for f in fields if not any(f in r for r in rows)]
+        if missing:
+            raise RuntimeError(f"lobby: {name} has no {', '.join(missing)}: did the site change?")
+
+
+def shared_seats(seats):
+    """Seats given to several people: {seat: [names]}"""
+    by = {}
+    for s in seats:
+        by.setdefault(s[4], []).append(f"{s[1]} {s[2]}".strip())
+    return {n: names for n, names in sorted(by.items()) if len(names) > 1}
+
+
+def alerts(old, seats):
+    """What a person should look at, against all the older copies / the newest one. Said once: the next run compares with this copy"""
+    if not old:
+        return []
+    out = []
+    not_mk = lambda rows: [s for s in rows if not s[3] and not s[1]]  # noqa: E731
+    if not_mk(old[0]["seats"]) and not not_mk(seats):
+        out.append("no seated minister who is not an MK, and the copy before had some: a new government, or the site's list changed")
+    top = max(s[4] for c in old for s in c["seats"])
+    new = sorted({s[4] for s in seats if s[4] > top})
+    if new:
+        out.append(f"new seat numbers {new} (the highest so far was {top}): add them to the app's map (src/utils/plenumSeats.ts)")
+    return out
+
+
+def read_seats():
+    lobby = get("MkLobby/GetMkLobbyData?lang=he")
+    check_lobby(lobby)
     people = people_of(lobby)
 
     def one(p):
@@ -238,6 +274,9 @@ def main():
         sys.exit(1)
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d")
     data = json.loads(OUT.read_text()) if OUT.exists() else {"seatings": []}
+    for n, names in shared_seats(seats).items():
+        print(f"shared seat {n}: {', '.join(names)}")
+    found = alerts(data.get("seatings") or [], seats)
     action, since = guard(data, seats, today)
     if action == "pending":
         gone = lost(data["seatings"][0]["seats"], seats)
@@ -248,6 +287,9 @@ def main():
         if changed and since != today:
             data["seatings"][0]["since"] = since
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    ALERT.unlink(missing_ok=True)
+    if found and action == "save":
+        ALERT.write_text("\n".join(found) + "\n")
     print(("new seating" if changed else "same seating") + f"; {len(data['seatings'])} seatings in the file")
 
 

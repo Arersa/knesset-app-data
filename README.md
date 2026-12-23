@@ -14,6 +14,8 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   Built twice a day (07:00 and 21:00 Israel time; an hour later in summer) by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. A read that loses more
   than 15 seats at once is kept as `pending` and saved only if the next day's run sees the same (a bad answer from the site is not saved). Seeded with the
   seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
+  The run fails (GitHub mails it) without saving when the site's lists lost a field the job reads, and after saving, once, when all the
+  ministers who are not MKs disappeared or a seat number above the highest so far showed up. The log names the seats given to several people.
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
 - `research/knesset25/`: the 25th Knesset's seating rebuilt from two published maps (14.12.2026), not read by the app yet.
 - Parked: protocol timings from YouTube auto-captions (YouTube blocks caption downloads from GitHub runners, tested 5.12.2026).
