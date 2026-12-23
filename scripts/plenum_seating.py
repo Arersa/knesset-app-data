@@ -44,12 +44,13 @@ def get(path, tries=3):
 
 
 def seat_number(v):
-    """The site's seat ('43', '' or a number) -> 1..144, else None (same as the app's mkProfileService.seatNumber)"""
+    """The site's seat ('43', '' or a number) -> a whole number from 1, else None. No upper limit: seats are added (144 in 11.2026, 146 in
+    12.2026), and one the app's map does not know yet is still kept here"""
     try:
         n = float(str(v if v is not None else "").strip() or "x")
     except ValueError:
         return None
-    return int(n) if n.is_integer() and 1 <= n <= 144 else None
+    return int(n) if n.is_integer() and n >= 1 else None
 
 
 def key(seats):
@@ -202,11 +203,21 @@ def fix_ids(data):
     return data
 
 
+def people_of(lobby):
+    """The current MKs, and the ministers who are not MKs (Norwegian law, or never elected): the lobby has those only in
+    governmentPositions, a row per role, with the full name in one field and no faction"""
+    people = {p["MkId"]: p for p in lobby["mks"]}
+    for g in lobby.get("governmentPositions") or []:
+        if g.get("IsMk") is False and g.get("MkId") and (g.get("Fullname") or "").strip() and g["MkId"] not in people:
+            people[g["MkId"]] = {"MkId": g["MkId"], "Firstname": "", "Lastname": g["Fullname"], "FactionName": None}
+    return people
+
+
 def read_seats():
     lobby = get("MkLobby/GetMkLobbyData?lang=he")
     if not lobby or not lobby.get("mks"):
         raise RuntimeError("lobby: empty response")
-    people = {p["MkId"]: p for p in lobby["mks"] + (lobby.get("ministers") or [])}
+    people = people_of(lobby)
 
     def one(p):
         c = get(f"MKs/GetMkDetailsContent?mkId={p['MkId']}&languageKey=he") or {}

@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 import plenum_seating
-from plenum_seating import seat_number, merge, guard, with_ids, resolve_ids, MAX_LOST
+from plenum_seating import seat_number, people_of, merge, guard, with_ids, resolve_ids, MAX_LOST
 
 A = [[1, "א", "ב", "ליכוד", 10], [2, "ג", "ד", "יש עתיד", 20]]
 
@@ -12,8 +12,26 @@ class T(unittest.TestCase):
         self.assertEqual(seat_number(7), 7)
         self.assertIsNone(seat_number(""))
         self.assertIsNone(seat_number(None))
-        self.assertIsNone(seat_number("145"))
+        self.assertEqual(seat_number("146"), 146)
+        self.assertEqual(seat_number("201"), 201)  # no upper limit
+        self.assertIsNone(seat_number("0"))
         self.assertIsNone(seat_number("4.5"))
+
+    def test_people_of(self):
+        lobby = {
+            "mks": [{"MkId": 1, "Firstname": "א", "Lastname": "ב", "FactionName": "ליכוד"}],
+            "governmentPositions": [
+                {"MkId": 1, "Fullname": "א ב", "IsMk": True},
+                {"MkId": 878, "Fullname": "יאיר לפיד", "IsMk": False, "FactionName": ""},
+                {"MkId": 878, "Fullname": "יאיר לפיד", "IsMk": False},  # a row per role
+                {"MkId": 9, "Fullname": "", "IsMk": False},
+            ],
+        }
+        people = people_of(lobby)
+        self.assertEqual(list(people), [1, 878])
+        self.assertEqual(people[1]["FactionName"], "ליכוד")
+        self.assertEqual((people[878]["Lastname"], people[878]["FactionName"]), ("יאיר לפיד", None))
+        self.assertEqual(list(people_of({"mks": lobby["mks"]})), [1])
 
     def test_same_seating_moves_last(self):
         data = {"seatings": [{"since": "2026-12-11", "last": "2026-12-11", "seats": A}]}

@@ -9,6 +9,8 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   `seatings` newest first: `since` (first day seen), `last` (last day seen), `seats` = [site MkId, first, last, faction, seat, PersonID]
   (PersonID: the MK of the current Knesset with that name; else KNS_MkSiteCode's KnsID when it is a person with that name, e.g. a
   minister who is not an MK; null when unknown. KnsID alone is not the PersonID for most new MKs. Re-check a file: `--fix-ids`).
+  Ministers who are not MKs have no faction and their full name in `last`. The copies of 11.12–22.12.2026 (the four after the 9.11 one) miss
+  them and seats 145–146: the script did not read them until 23.12.2026.
   Built twice a day (07:00 and 21:00 Israel time; an hour later in summer) by the `plenum-seating` workflow: a new entry only when someone's seat or faction changed. A read that loses more
   than 15 seats at once is kept as `pending` and saved only if the next day's run sees the same (a bad answer from the site is not saved). Seeded with the
   seating of 9.11–10.12.2026 (read 8.12) and the 38th government's from 11.12.2026.
