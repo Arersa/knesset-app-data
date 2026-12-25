@@ -17,6 +17,11 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   The run fails (GitHub mails it) without saving when the site's lists lost a field the job reads, and after saving, once, when all the
   ministers who are not MKs disappeared or a seat number above the highest so far showed up. The log names the seats given to several people.
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
+- `expenses/`: MK expenses from the "contact with the public" budget, 2024 onward, from the Excel files the Knesset publishes twice a year
+  (main.knesset.gov.il, mkexpenses.aspx). `mk/<PersonID>.json`: one MK, all years; `suppliers.json`: every supplier with who paid it;
+  `source/<year>.json`: all of a year, from which the others are made. Made by hand on the Mac (the site blocks automatic download):
+  `npm run update:expenses` in the app's repo.
+  App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/expenses/suppliers.json
 - `research/knesset25/`: the 25th Knesset's seating rebuilt from two published maps (14.12.2026), not read by the app yet.
 - Parked: protocol timings from YouTube auto-captions (YouTube blocks caption downloads from GitHub runners, tested 5.12.2026).
 
