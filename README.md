@@ -19,7 +19,9 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/plenum-seating.json
 - `faction-sides.json`: each faction's side (coalition / opposition) by date, because the Knesset site has only today's.
   `factions`: KNS_Faction Id → runs of `side` (true = coalition), `from` and `seen` (first and last day seen, Israel time); `names`; `checked`.
-  Built twice a day by the `faction-sides` workflow, from 29.12.2026. Nothing is written while there is no coalition, or when the site answers badly.
+  Built twice a day by the `faction-sides` workflow, from 29.12.2026. No side is written while there is no coalition, or when the site answers badly.
+  The run fails (GitHub mails it) when the site answers badly, and once, after saving, when a faction changed sides on days no run saw. That the job
+  still runs is checked weekly from the app's repo (`checked`, npm run check:serving).
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/faction-sides.json
 - `expenses/`: MK expenses from the "contact with the public" budget, 2024 onward, from the Excel files the Knesset publishes twice a year
   (main.knesset.gov.il, mkexpenses.aspx). `mk/<PersonID>.json`: one MK, all years; `suppliers.json`: every supplier with who paid it;

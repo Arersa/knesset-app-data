@@ -7,13 +7,14 @@ Days are Israel time, oldest run first. The same form and rules as the app's src
 between "seen" and the next "from", never a guess.
 """
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from plenum_seating import get
 
 OUT = Path("faction-sides.json")
+ALERT = Path("sides-alert.txt")  # not committed: the workflow fails after saving when it is there, so GitHub mails it
 MIN_MKS = 100  # fewer than this = the site answered badly
 
 
@@ -47,22 +48,35 @@ def record(runs, side, day):
     return [*runs, {"side": side, "from": day, "seen": day}]
 
 
+def hole(runs, side, day):
+    """Days not seen between the last time and a change found now (0 = none, or no change): the app shows them as unknown"""
+    if not runs or runs[-1]["side"] == side:
+        return 0
+    return max(0, (date.fromisoformat(day) - date.fromisoformat(runs[-1]["seen"])).days - 1)
+
+
 def main():
+    ALERT.unlink(missing_ok=True)
     mks = (get("MkLobby/GetMkLobbyData?lang=he") or {}).get("mks") or []
     sides = sides_of(mks)
-    if not sides:
-        print("no coalition now: nothing saved")
-        return
     day = datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d")
     data = json.loads(OUT.read_text()) if OUT.exists() else {"factions": {}, "names": {}}
+    names = {str(m["FactionId"]): (m.get("FactionName") or "").strip() for m in mks if m["FactionId"] is not None}
+    found = []
     for f, side in sides.items():
         old = data["factions"].get(f, [])
         data["factions"][f] = record(old, side, day)
         if old and old[-1]["side"] != side:
             print(f"faction {f} changed sides: {'coalition' if side else 'opposition'}")
-    data["names"].update({str(m["FactionId"]): (m.get("FactionName") or "").strip() for m in mks if m["FactionId"] is not None})
+        if hole(old, side, day):
+            found.append(f"{names.get(f, f)} ({f}) changed sides between {old[-1]['seen']} and {day}, on days the job did not see: "
+                         f"find the day in the news and set 'seen' / 'from' in faction-sides.json")
+    data["names"].update(names)
+    # Also with no coalition (nothing else is written then): the app repo's weekly check tells when this day is old
     data["checked"] = day
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    if found:
+        ALERT.write_text("\n".join(found) + "\n")
     print(f"{len(sides)} factions, {sum(sides.values())} in the coalition")
 
 

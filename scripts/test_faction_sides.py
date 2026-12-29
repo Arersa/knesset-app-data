@@ -1,5 +1,5 @@
 import unittest
-from faction_sides import record, sides_of
+from faction_sides import hole, record, sides_of
 
 
 def mks(*groups):
@@ -25,6 +25,13 @@ class T(unittest.TestCase):
         for side, day in ((True, "2026-12-15"), (True, "2026-12-20"), (False, "2026-12-22"), (False, "2026-12-23"), (True, "2026-12-19")):
             r = record(r, side, day)
         self.assertEqual(r, [{"side": True, "from": "2026-12-15", "seen": "2026-12-20"}, {"side": False, "from": "2026-12-22", "seen": "2026-12-23"}])
+
+    def test_hole(self):
+        runs = [{"side": True, "from": "2026-12-15", "seen": "2026-12-20"}]
+        self.assertEqual(hole(runs, False, "2026-12-24"), 3)
+        self.assertEqual(hole(runs, False, "2026-12-21"), 0)  # the next day: nothing missed
+        self.assertEqual(hole(runs, True, "2026-12-24"), 0)  # the same side after the hole
+        self.assertEqual(hole([], True, "2026-12-24"), 0)
 
     def test_changed_twice_in_a_day(self):
         a = {"side": True, "from": "2026-12-15", "seen": "2026-12-15"}
