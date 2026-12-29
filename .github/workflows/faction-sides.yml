@@ -1,0 +1,29 @@
+name: faction-sides
+# Daily: each faction's side (coalition / opposition) from the Knesset site, which has only today's; kept by date in faction-sides.json
+on:
+  schedule:
+    # Twice, so that one late or failed run does not lose the day (GitHub starts scheduled runs hours late)
+    - cron: "41 3 * * *" # 05:41 Israel time (06:41 in summer)
+    - cron: "47 15 * * *" # 17:47 Israel time (18:47 in summer)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: cd scripts && python -m unittest test_faction_sides
+      - name: Update
+        run: python scripts/faction_sides.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add faction-sides.json
+          git diff --cached --quiet || (git commit -m "Update faction sides" && git pull --rebase && git push)
