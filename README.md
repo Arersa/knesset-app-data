@@ -23,6 +23,11 @@ Public data for the Knesset app, built by GitHub Actions. No secrets and no pers
   The run fails (GitHub mails it) when the site answers badly, and once, after saving, when a faction changed sides on days no run saw. That the job
   still runs is checked weekly from the app's repo (`checked`, npm run check:serving).
   App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/faction-sides.json
+- `knesset-officers.json`: the Knesset's office holders since 1999 (legal adviser, secretary and deputies, director-general, sergeant-at-arms, accountant,
+  spokesman): `id` (PersonID), `first`, `last`, `f` (a woman), `roles` = `code`, `from`, `to` (null = now), `k` (Knessets). Built daily by the `knesset-officers`
+  workflow from the old OData V2, the only place with their roles; nobody saved is ever removed, because the Knesset means to close V2. Two wrong dates are fixed in the
+  script (FIXES). The run fails (GitHub mails it) when V2 does not answer, and once, after saving, when someone started or left, or a role has no name.
+  App URL: https://raw.githubusercontent.com/Arersa/knesset-app-data/main/knesset-officers.json
 - `expenses/`: MK expenses from the "contact with the public" budget, 2024 onward, from the Excel files the Knesset publishes twice a year
   (main.knesset.gov.il, mkexpenses.aspx). `mk/<PersonID>.json`: one MK, all years; `suppliers.json`: every supplier with who paid it;
   `source/<year>.json`: all of a year, from which the others are made. Made by hand on the Mac (the site blocks automatic download):
